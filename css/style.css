@@ -207,6 +207,12 @@ input[aria-invalid="true"] {
   border-color: var(--vurgu);
 }
 
+/* Talep: devre dışı düğme */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Telefon ve dar ekranlar */
 @media (max-width: 700px) {
   .menu-toggle {

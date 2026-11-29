@@ -23,7 +23,7 @@
       <ul class="menu" id="ana-menu">
         <li><a href="index.html">Ana Sayfa</a></li>
         <li><a href="katalog.html">Katalog</a></li>
-        <li class="sadece-giris"><a href="talep.html" aria-current="page">Talep Oluştur</a></li>
+        <li class="sadece-ogrenci"><a href="talep.html" aria-current="page">Talep Oluştur</a></li>
         <li class="sadece-giris"><a href="talepler.html">Talepler</a></li>
         <li class="sadece-yonetici"><a href="urun-yonetimi.html">Ürün Yönetimi</a></li>
         <li><a href="giris.html" id="giris-baglantisi">Giriş Yap</a></li>
@@ -36,42 +36,38 @@
     <h1>Talep Oluştur</h1>
     <p>Katalogdan seçtiğin ürünlerin adetlerini belirle ve kullanım amacını yazarak talebini gönder.</p>
 
+    <p class="mesaj" id="talep-durumu" hidden></p>
+
     <section>
       <h2>Seçilen ürünler</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Ürün</th>
-            <th scope="col">Kod</th>
-            <th scope="col">Stok</th>
-            <th scope="col">İstenen adet</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Arduino Uno</td>
-            <td>EL-001</td>
-            <td>12</td>
-            <td><input type="number" aria-label="Arduino Uno adedi" value="2" min="1" max="12"></td>
-          </tr>
-          <tr>
-            <td>Servo motor</td>
-            <td>RO-002</td>
-            <td>8</td>
-            <td><input type="number" aria-label="Servo motor adedi" value="4" min="1" max="8"></td>
-          </tr>
-        </tbody>
-      </table>
+      <p class="mesaj" id="bos-taslak" hidden>Talebinde henüz ürün yok. Ürün eklemek için <a href="katalog.html">kataloğa</a> git.</p>
+      <div id="taslak-alani">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ürün</th>
+              <th scope="col">Kod</th>
+              <th scope="col">Stok</th>
+              <th scope="col">İstenen adet</th>
+              <th scope="col">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="taslak-satirlari"></tbody>
+        </table>
+      </div>
+      <p class="hata" id="adet-uyarisi"></p>
     </section>
 
     <section class="panel">
       <h2>Talep bilgileri</h2>
-      <form>
-        <label for="amac">Kullanım amacı</label>
+      <form id="talep-formu" novalidate>
+        <label for="amac">Kullanım amacı (en az 10 karakter)</label>
         <textarea id="amac" name="amac" rows="4" placeholder="Malzemeleri hangi proje için kullanacaksın?"></textarea>
+        <small class="hata"></small>
 
         <label for="tarih">Teslim almak istediğin tarih</label>
         <input type="date" id="tarih" name="tarih">
+        <small class="hata"></small>
 
         <button type="submit" class="button">Talebi gönder</button>
       </form>
@@ -88,5 +84,8 @@
 
   <script src="js/menu.js"></script>
   <script src="js/oturum.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/dogrulama.js"></script>
+  <script src="js/talep.js"></script>
 </body>
 </html>

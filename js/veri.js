@@ -1,4 +1,6 @@
 const URUN_ANAHTARI = "urunler";
+const TALEP_ANAHTARI = "talepler";
+const SON_TALEP_NO_ANAHTARI = "sonTalepNo";
 
 const ORNEK_URUNLER = [
   { kod: "EL-001", ad: "Arduino Uno", kategori: "Elektronik", stok: 12, aciklama: "Prototip ve temel kontrol deneyleri için geliştirme kartı." },
@@ -24,4 +26,44 @@ function urunleriGetir() {
   }
 
   return JSON.parse(kayit);
+}
+
+function urunBul(kod) {
+  return urunleriGetir().find(function (urun) {
+    return urun.kod === kod;
+  });
+}
+
+function listeyiGetir(anahtar) {
+  const kayit = localStorage.getItem(anahtar);
+  if (kayit === null) {
+    return [];
+  }
+  return JSON.parse(kayit);
+}
+
+function listeyiKaydet(anahtar, liste) {
+  localStorage.setItem(anahtar, JSON.stringify(liste));
+}
+
+function taslagiGetir() {
+  return listeyiGetir(TASLAK_ANAHTARI);
+}
+
+function taslagiKaydet(taslak) {
+  listeyiKaydet(TASLAK_ANAHTARI, taslak);
+}
+
+function talepleriGetir() {
+  return listeyiGetir(TALEP_ANAHTARI);
+}
+
+function talepleriKaydet(talepler) {
+  listeyiKaydet(TALEP_ANAHTARI, talepler);
+}
+
+function yeniTalepNo() {
+  const sayi = Number(localStorage.getItem(SON_TALEP_NO_ANAHTARI)) + 1;
+  localStorage.setItem(SON_TALEP_NO_ANAHTARI, sayi);
+  return "T-" + String(sayi).padStart(3, "0");
 }

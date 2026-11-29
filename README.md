@@ -22,7 +22,7 @@ Milli Teknoloji Atölyesi'ndeki malzemelerin listelendiği, öğrencilerin malze
 | Ana sayfa | `index.html` | HTML + CSS (1–2. hafta) |
 | Giriş / Kayıt | `giris.html` | JavaScript ile form doğrulama, öğrenci/yönetici girişi ve kayıt (4. hafta) |
 | Ürün kataloğu | `katalog.html` | JavaScript ile listeleme, arama, filtre, detay (3. hafta) |
-| Talep oluştur | `talep.html` | HTML iskeleti (2. hafta) |
+| Talep oluştur | `talep.html` | Talebe ürün ekleme/çıkarma, stok sınırı, form doğrulama ve talebi kaydetme (5. hafta) |
 | Talepler | `talepler.html` | HTML iskeleti (2. hafta) |
 | Ürün yönetimi | `urun-yonetimi.html` | HTML iskeleti (2. hafta) |
 
@@ -55,7 +55,9 @@ mta-atolye-takip/
 │   ├── menu.js
 │   ├── veri.js
 │   ├── oturum.js
+│   ├── dogrulama.js
 │   ├── giris.js
+│   ├── talep.js
 │   └── katalog.js
 └── assets/
     └── mta-arkaplansiz.png

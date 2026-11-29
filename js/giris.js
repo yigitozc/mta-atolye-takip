@@ -6,25 +6,6 @@ const girisDurumu = document.querySelector("#giris-durumu");
 const OGRENCI_NO_KALIBI = /^\d{8}$/;
 const EPOSTA_KALIBI = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function hataYaz(kutu, mesaj) {
-  kutu.nextElementSibling.textContent = mesaj;
-
-  if (mesaj === "") {
-    kutu.removeAttribute("aria-invalid");
-  } else {
-    kutu.setAttribute("aria-invalid", "true");
-  }
-}
-
-function alaniKontrolEt(kutu, dogruMu, mesaj) {
-  if (dogruMu) {
-    hataYaz(kutu, "");
-  } else {
-    hataYaz(kutu, mesaj);
-  }
-  return dogruMu;
-}
-
 ogrenciFormu.addEventListener("submit", function (olay) {
   olay.preventDefault();
 
@@ -48,7 +29,7 @@ ogrenciFormu.addEventListener("submit", function (olay) {
     return;
   }
 
-  oturumAc(kullanici.adSoyad, "ogrenci");
+  oturumAc(kullanici.adSoyad, "ogrenci", kullanici.ogrenciNo);
   window.location.href = "katalog.html";
 });
 
@@ -75,7 +56,7 @@ yoneticiFormu.addEventListener("submit", function (olay) {
     return;
   }
 
-  oturumAc(yonetici.adSoyad, "yonetici");
+  oturumAc(yonetici.adSoyad, "yonetici", yonetici.kullaniciAdi);
   window.location.href = "talepler.html";
 });
 
@@ -116,7 +97,7 @@ kayitFormu.addEventListener("submit", function (olay) {
 
   kullanicilar.push({ adSoyad: adSoyad, ogrenciNo: no, eposta: eposta, sifre: sifre });
   kullanicilariKaydet(kullanicilar);
-  oturumAc(adSoyad, "ogrenci");
+  oturumAc(adSoyad, "ogrenci", no);
   window.location.href = "katalog.html";
 });
 
