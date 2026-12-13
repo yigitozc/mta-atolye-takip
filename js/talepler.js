@@ -31,6 +31,16 @@ function durumuGuncelle(no, yeniDurum) {
   talepleriListele();
 }
 
+function teslimEt(talep) {
+  if (!stokYeterliMi(talep.urunler)) {
+    alert(talep.no + " teslim edilemez: bazı ürünlerin stoğu yetersiz ya da ürün katalogdan silinmiş.");
+    return;
+  }
+
+  stoktanDus(talep.urunler);
+  durumuGuncelle(talep.no, "Teslim edildi");
+}
+
 function talebiSil(no) {
   const eminMi = confirm(no + " numaralı talebi silmek istediğine emin misin?");
   if (!eminMi) {
@@ -63,7 +73,7 @@ function islemleriEkle(hucre, talep) {
       });
     } else if (talep.durum === "Onaylandı") {
       dugmeEkle(hucre, "Teslim edildi", function () {
-        durumuGuncelle(talep.no, "Teslim edildi");
+        teslimEt(talep);
       });
     } else {
       dugmeEkle(hucre, "Sil", function () {

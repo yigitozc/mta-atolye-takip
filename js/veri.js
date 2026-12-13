@@ -67,3 +67,21 @@ function yeniTalepNo() {
   localStorage.setItem(SON_TALEP_NO_ANAHTARI, sayi);
   return "T-" + String(sayi).padStart(3, "0");
 }
+
+function stokYeterliMi(kalemler) {
+  return kalemler.every(function (kalem) {
+    const urun = urunBul(kalem.kod);
+    return urun !== undefined && urun.stok >= kalem.adet;
+  });
+}
+
+function stoktanDus(kalemler) {
+  const urunler = urunleriGetir();
+  kalemler.forEach(function (kalem) {
+    const urun = urunler.find(function (u) {
+      return u.kod === kalem.kod;
+    });
+    urun.stok = urun.stok - kalem.adet;
+  });
+  urunleriKaydet(urunler);
+}

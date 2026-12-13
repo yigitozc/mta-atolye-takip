@@ -36,14 +36,18 @@
     <h1>Ürün Yönetimi</h1>
     <p>Koordinatör ve atölye çalışanları buradan ürün ekler, bilgilerini günceller ve siler.</p>
 
-    <section class="panel">
-      <h2>Yeni ürün ekle</h2>
-      <form>
+    <p class="mesaj" id="urun-bilgisi" hidden></p>
+
+    <section class="panel" id="form-alani">
+      <h2 id="form-basligi">Yeni ürün ekle</h2>
+      <form id="urun-formu" novalidate>
         <label for="urun-adi">Ürün adı</label>
         <input type="text" id="urun-adi" name="ad">
+        <small class="hata"></small>
 
         <label for="urun-kodu">Ürün kodu</label>
         <input type="text" id="urun-kodu" name="kod" placeholder="ör. RO-002">
+        <small class="hata"></small>
 
         <label for="urun-kategori">Kategori</label>
         <select id="urun-kategori" name="kategori">
@@ -55,16 +59,20 @@
 
         <label for="urun-stok">Stok adedi</label>
         <input type="number" id="urun-stok" name="stok" min="0">
+        <small class="hata"></small>
 
         <label for="urun-aciklama">Açıklama</label>
         <textarea id="urun-aciklama" name="aciklama" rows="3"></textarea>
+        <small class="hata"></small>
 
-        <button type="submit" class="button">Kaydet</button>
+        <button type="submit" class="button" id="kaydet-dugmesi">Kaydet</button>
+        <button type="button" id="vazgec-dugmesi" hidden>Vazgeç</button>
       </form>
     </section>
 
-    <section>
+    <section id="liste-alani">
       <h2>Ürün listesi</h2>
+      <p id="urun-sayisi"></p>
       <table>
         <thead>
           <tr>
@@ -75,38 +83,7 @@
             <th scope="col">İşlemler</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>EL-001</td>
-            <td>Arduino Uno</td>
-            <td>Elektronik</td>
-            <td>12</td>
-            <td>
-              <button type="button">Düzenle</button>
-              <button type="button">Sil</button>
-            </td>
-          </tr>
-          <tr>
-            <td>RO-002</td>
-            <td>Servo motor</td>
-            <td>Robotik</td>
-            <td>8</td>
-            <td>
-              <button type="button">Düzenle</button>
-              <button type="button">Sil</button>
-            </td>
-          </tr>
-          <tr>
-            <td>OL-001</td>
-            <td>Dijital multimetre</td>
-            <td>Ölçüm</td>
-            <td>3</td>
-            <td>
-              <button type="button">Düzenle</button>
-              <button type="button">Sil</button>
-            </td>
-          </tr>
-        </tbody>
+        <tbody id="urun-satirlari"></tbody>
       </table>
     </section>
   </main>
@@ -121,5 +98,8 @@
 
   <script src="js/menu.js"></script>
   <script src="js/oturum.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/dogrulama.js"></script>
+  <script src="js/urun-yonetimi.js"></script>
 </body>
 </html>
