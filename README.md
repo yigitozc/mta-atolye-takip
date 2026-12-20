@@ -19,9 +19,9 @@ Milli Teknoloji Atölyesi'ndeki malzemelerin listelendiği, öğrencilerin malze
 
 | Sayfa | Dosya | Durum |
 |---|---|---|
-| Ana sayfa | `index.html` | HTML + CSS (1–2. hafta) |
+| Ana sayfa | `index.html` | HTML + CSS (1–2. hafta), tanıtım slaytı (8. hafta) |
 | Giriş / Kayıt | `giris.html` | JavaScript ile form doğrulama, öğrenci/yönetici girişi ve kayıt (4. hafta) |
-| Ürün kataloğu | `katalog.html` | JavaScript ile listeleme, arama, filtre, detay (3. hafta) |
+| Ürün kataloğu | `katalog.html` | JavaScript ile listeleme, arama, filtre, detay (3. hafta), kamera ile etiket arama (8. hafta) |
 | Talep oluştur | `talep.html` | Talebe ürün ekleme/çıkarma, stok sınırı, form doğrulama ve talebi kaydetme (5. hafta) |
 | Talepler | `talepler.html` | Taleplerin listelenmesi, durum filtresi, onay/red/teslim ve silme (6. hafta) |
 | Ürün yönetimi | `urun-yonetimi.html` | Ürün ekleme, listeleme, düzenleme ve silme; teslimde stoğun azalması (7. hafta) |
@@ -53,6 +53,9 @@ mta-atolye-takip/
 │   └── style.css
 ├── js/
 │   ├── menu.js
+│   ├── tema.js
+│   ├── slayt.js
+│   ├── kamera.js
 │   ├── veri.js
 │   ├── oturum.js
 │   ├── dogrulama.js
@@ -64,6 +67,12 @@ mta-atolye-takip/
 └── assets/
     └── mta-arkaplansiz.png
 ```
+
+## Diğer özellikler
+
+- Her sayfada açık/koyu tema düğmesi (seçim tarayıcıda hatırlanır; ilk açılışta cihazın temasına uyulur).
+- Klavye kullanıcıları için “İçeriğe geç” bağlantısı ve belirgin odak çerçevesi.
+- Katalogda kamera ile etiket arama: kamera görüntüsüne bakılarak etiketteki kod (ör. `RO-002-02`) yazılır, ürün koduna (`RO-002`) göre arama yapılır. Kamera için tarayıcı izni gerekir; Live Server (`127.0.0.1`) üzerinde çalışır.
 
 ## Deneme hesapları
 

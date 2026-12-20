@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#icerik" class="atla">İçeriğe geç</a>
+
   <header class="site-header">
     <a href="index.html" class="brand">
       <img src="assets/mta-arkaplansiz.png" alt="Milli Teknoloji Atölyeleri logosu" width="120" height="70">
@@ -28,11 +30,12 @@
         <li class="sadece-giris"><a href="talepler.html">Talepler</a></li>
         <li class="sadece-yonetici"><a href="urun-yonetimi.html">Ürün Yönetimi</a></li>
         <li><a href="giris.html" id="giris-baglantisi">Giriş Yap</a></li>
+        <li><button type="button" class="tema-dugmesi">Koyu tema</button></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="icerik">
     <section class="hero">
       <p class="eyebrow">Keşfet. Seç. Üret.</p>
       <h1>Atölyene hoş geldin</h1>
@@ -41,6 +44,31 @@
         Talebin koordinatör tarafından onaylandığında malzemelerini atölyeden teslim alabilirsin.
       </p>
       <a href="katalog.html" class="button">Kataloğa göz at</a>
+    </section>
+
+    <section class="slayt-alani" aria-label="Tanıtım slaytı">
+      <article class="slayt">
+        <p class="eyebrow">Üret</p>
+        <h2>Fikirlerin burada hayat bulur.</h2>
+        <p>Atölyedeki elektronik, robotik ve ölçüm malzemeleriyle projelerini gerçeğe dönüştür.</p>
+      </article>
+      <article class="slayt" hidden>
+        <p class="eyebrow">Paylaş</p>
+        <h2>Birlikte öğren, birlikte geliştir.</h2>
+        <p>Malzemeleri adil şekilde paylaşmak için her talep koordinatör tarafından değerlendirilir.</p>
+      </article>
+      <article class="slayt" hidden>
+        <p class="eyebrow">Başla</p>
+        <h2>Bir fikirle başla, iz bırak.</h2>
+        <p>Katalogdan ihtiyacın olan malzemeleri seç, talebini birkaç adımda oluştur.</p>
+      </article>
+
+      <div class="slayt-kontrolleri">
+        <button type="button" id="onceki-slayt" aria-label="Önceki slayt">‹ Önceki</button>
+        <span id="slayt-sayaci">1 / 3</span>
+        <button type="button" id="sonraki-slayt" aria-label="Sonraki slayt">Sonraki ›</button>
+        <button type="button" id="slayt-durdur">Durdur</button>
+      </div>
     </section>
 
     <section>
@@ -116,6 +144,8 @@
   </footer>
 
   <script src="js/menu.js"></script>
+  <script src="js/tema.js"></script>
   <script src="js/oturum.js"></script>
+  <script src="js/slayt.js"></script>
 </body>
 </html>

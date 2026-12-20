@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#icerik" class="atla">İçeriğe geç</a>
+
   <header class="site-header">
     <a href="index.html" class="brand">
       <img src="assets/mta-arkaplansiz.png" alt="Milli Teknoloji Atölyeleri logosu" width="120" height="70">
@@ -27,18 +29,22 @@
         <li class="sadece-giris"><a href="talepler.html">Talepler</a></li>
         <li class="sadece-yonetici"><a href="urun-yonetimi.html">Ürün Yönetimi</a></li>
         <li><a href="giris.html" id="giris-baglantisi">Giriş Yap</a></li>
+        <li><button type="button" class="tema-dugmesi">Koyu tema</button></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="icerik">
 
     <h1>Ürün Kataloğu</h1>
     <p>Atölyedeki malzemeleri ara, kategoriye göre filtrele ve stok durumunu gör.</p>
 
     <form class="toolbar" role="search">
       <label for="arama">Ürün ara</label>
-      <input type="search" id="arama" name="arama" placeholder="Ürün adı veya kodu">
+      <div class="arama-satiri">
+        <input type="search" id="arama" name="arama" placeholder="Ürün adı veya kodu">
+        <button type="button" id="kamera-dugmesi">📷 Etiketle ara</button>
+      </div>
 
       <label for="kategori">Kategori</label>
       <select id="kategori" name="kategori">
@@ -52,7 +58,7 @@
 
     <section>
       <h2>Ürünler</h2>
-      <p id="sonuc-sayisi"></p>
+      <p id="sonuc-sayisi" aria-live="polite"></p>
       <div class="cards" id="urun-listesi"></div>
       <p class="mesaj" id="bos-mesaj" hidden>Aramana uygun ürün bulunamadı.</p>
     </section>
@@ -75,6 +81,20 @@
         <button type="submit">Kapat</button>
       </form>
     </dialog>
+
+    <dialog id="kamera-penceresi">
+      <h2>Etiketi kamerayla ara</h2>
+      <p>Kamerayı ürün etiketine tut ve etiketteki kodu aşağıya yaz (ör. RO-002-02).</p>
+      <video id="kamera-goruntusu" autoplay playsinline muted></video>
+      <p class="mesaj" id="kamera-mesaji" hidden></p>
+      <form id="etiket-formu" novalidate>
+        <label for="etiket-kodu">Etiketteki kod</label>
+        <input type="text" id="etiket-kodu" placeholder="ör. RO-002-02">
+        <small class="hata"></small>
+        <button type="submit">Ara</button>
+        <button type="button" id="kamera-kapat">Kapat</button>
+      </form>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -86,8 +106,11 @@
   </footer>
 
   <script src="js/menu.js"></script>
+  <script src="js/tema.js"></script>
   <script src="js/oturum.js"></script>
   <script src="js/veri.js"></script>
+  <script src="js/dogrulama.js"></script>
   <script src="js/katalog.js"></script>
+  <script src="js/kamera.js"></script>
 </body>
 </html>
