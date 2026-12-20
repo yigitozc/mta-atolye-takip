@@ -24,6 +24,12 @@ async function kamerayiAc() {
 
   try {
     kameraAkisi = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+
+    if (!kameraPenceresi.open) {
+      kamerayiKapat();
+      return;
+    }
+
     kameraGoruntusu.srcObject = kameraAkisi;
   } catch (hata) {
     kameraMesajiYaz("Kameraya erişilemedi (izin verilmedi ya da kamera yok). Etiketteki kodu elle yazabilirsin.");

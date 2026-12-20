@@ -255,12 +255,12 @@ button:disabled {
 
 .durum[data-durum="Reddedildi"] {
   background: #fbe4e6;
-  color: var(--vurgu);
+  color: #ae454e;
 }
 
 .durum[data-durum="Teslim edildi"] {
   background: #e7ebf2;
-  color: var(--ana-renk);
+  color: #34465e;
 }
 
 td button {
