@@ -93,6 +93,7 @@ function tabloyuCiz() {
   const taslak = taslagiGetir().filter(function (k) {
     return urunBul(k.kod) !== undefined;
   });
+  taslagiKaydet(taslak);
 
   taslakSatirlari.innerHTML = "";
   taslak.forEach(function (kalem) {
